@@ -1,0 +1,570 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="WOW88 Responsive Web Analytics Dashboard - Demo projek analisis prestasi web.">
+<title>WOW88 | Web Analytics Dashboard</title>
+
+<style>
+:root {
+  --bg: #081426;
+  --panel: #11233c;
+  --panel2: #172c48;
+  --border: #263e5d;
+  --cyan: #20d5df;
+  --blue: #438cff;
+  --text: #edf5ff;
+  --muted: #91a8c5;
+  --green: #4bd6a0;
+}
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  min-height: 76px;
+  padding: 16px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: #0c1b30;
+}
+
+.brand {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+.brand span { color: var(--cyan); }
+
+.header-note {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.container {
+  max-width: 1250px;
+  margin: auto;
+  padding: 34px 24px;
+}
+
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.page-heading h1 {
+  font-size: clamp(22px, 4vw, 30px);
+  margin: 0 0 9px;
+}
+
+.page-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+.demo-label {
+  background: #183a4c;
+  color: var(--cyan);
+  padding: 9px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+  border: 1px solid #286075;
+}
+
+.section-title {
+  font-size: 16px;
+  margin: 30px 0 15px;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.metric-label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.metric-value {
+  font-size: 28px;
+  font-weight: 800;
+  margin: 15px 0 8px;
+}
+
+.metric-note {
+  font-size: 11px;
+  color: var(--green);
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 18px;
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.panel-heading h2 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.periods {
+  display: flex;
+  gap: 6px;
+}
+
+.periods button {
+  background: var(--panel2);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.periods button.active {
+  background: #17465b;
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
+canvas {
+  width: 100%;
+  height: 265px;
+  display: block;
+}
+
+.source-row {
+  margin: 23px 0;
+}
+
+.source-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 9px;
+}
+
+.source-top span:last-child {
+  color: var(--muted);
+}
+
+.bar {
+  height: 9px;
+  border-radius: 20px;
+  background: #263c58;
+  overflow: hidden;
+}
+
+.bar div {
+  height: 100%;
+  border-radius: 20px;
+}
+
+.performance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.performance-value {
+  font-size: 25px;
+  font-weight: bold;
+  margin: 14px 0 7px;
+}
+
+.status {
+  color: var(--green);
+  font-size: 12px;
+}
+
+.tips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.tip-title {
+  color: var(--cyan);
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 9px;
+}
+
+.tip-text {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+footer {
+  text-align: center;
+  border-top: 1px solid var(--border);
+  padding: 25px 12px;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 35px;
+}
+
+@media(max-width: 850px) {
+  .metrics { grid-template-columns: repeat(2, 1fr); }
+  .main-grid { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 550px) {
+  .container { padding: 25px 13px; }
+  header { padding: 16px; }
+  .header-note { display: none; }
+  .performance-grid { grid-template-columns: 1fr; }
+  .tips { grid-template-columns: 1fr; }
+  .metric-value { font-size: 23px; }
+  .card { padding: 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">WOW<span>88</span></div>
+  <div class="header-note">
+    DIGITAL TECHNOLOGY · WEB DEVELOPMENT · INNOVATION
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="page-heading">
+    <div>
+      <h1>Analisis Prestasi Web</h1>
+      <p>Papan pemuka analisis dan visualisasi data laman web.</p>
+    </div>
+    <div class="demo-label">DATA DEMONSTRASI</div>
+  </section>
+
+  <h2 class="section-title">Ringkasan Prestasi</h2>
+
+  <section class="metrics">
+
+    <div class="card">
+      <div class="metric-label">Jumlah Lawatan</div>
+      <div class="metric-value">24,860</div>
+      <div class="metric-note">Data contoh · 30 hari</div>
+    </div>
+
+    <div class="card">
+      <div class="metric-label">Kadar Penglibatan</div>
+      <div class="metric-value">68.4%</div>
+      <div class="metric-note">Data contoh</div>
+    </div>
+
+    <div class="card">
+      <div class="metric-label">Masa Muatan Purata</div>
+      <div class="metric-value">2.1s</div>
+      <div class="metric-note">Data contoh</div>
+    </div>
+
+    <div class="card">
+      <div class="metric-label">Kadar Lantunan</div>
+      <div class="metric-value">31.6%</div>
+      <div class="metric-note">Data contoh</div>
+    </div>
+
+  </section>
+
+  <h2 class="section-title">Analisis Trafik</h2>
+
+  <section class="main-grid">
+
+    <div class="card">
+      <div class="panel-heading">
+        <h2>Trend Lawatan</h2>
+        <div class="periods">
+          <button class="active" data-period="7">7 Hari</button>
+          <button data-period="30">30 Hari</button>
+          <button data-period="90">90 Hari</button>
+        </div>
+      </div>
+
+      <canvas id="trafficChart"></canvas>
+      <div class="metric-note">Graf menggunakan data simulasi.</div>
+    </div>
+
+    <div class="card">
+      <div class="panel-heading">
+        <h2>Sumber Trafik</h2>
+      </div>
+
+      <div class="source-row">
+        <div class="source-top">
+          <span>Carian Organik</span>
+          <span>45%</span>
+        </div>
+        <div class="bar">
+          <div style="width:45%;background:#20d5df"></div>
+        </div>
+      </div>
+
+      <div class="source-row">
+        <div class="source-top">
+          <span>Media Sosial</span>
+          <span>30%</span>
+        </div>
+        <div class="bar">
+          <div style="width:30%;background:#438cff"></div>
+        </div>
+      </div>
+
+      <div class="source-row">
+        <div class="source-top">
+          <span>Akses Terus</span>
+          <span>15%</span>
+        </div>
+        <div class="bar">
+          <div style="width:15%;background:#9c7cff"></div>
+        </div>
+      </div>
+
+      <div class="source-row">
+        <div class="source-top">
+          <span>Rujukan</span>
+          <span>10%</span>
+        </div>
+        <div class="bar">
+          <div style="width:10%;background:#4bd6a0"></div>
+        </div>
+      </div>
+
+      <p class="metric-note">Peratusan sumber trafik adalah data contoh.</p>
+    </div>
+
+  </section>
+
+  <h2 class="section-title">Petunjuk Prestasi Web</h2>
+
+  <section class="performance-grid">
+
+    <div class="card">
+      <div class="metric-label">Largest Contentful Paint</div>
+      <div class="performance-value">2.1s</div>
+      <div class="status">Contoh: Baik</div>
+    </div>
+
+    <div class="card">
+      <div class="metric-label">Interaction to Next Paint</div>
+      <div class="performance-value">180ms</div>
+      <div class="status">Contoh: Baik</div>
+    </div>
+
+    <div class="card">
+      <div class="metric-label">Cumulative Layout Shift</div>
+      <div class="performance-value">0.06</div>
+      <div class="status">Contoh: Baik</div>
+    </div>
+
+  </section>
+
+  <h2 class="section-title">Cadangan Pengoptimuman</h2>
+
+  <section class="tips">
+
+    <div class="card">
+      <div class="tip-title">01 · Pengoptimuman Imej</div>
+      <div class="tip-text">
+        Gunakan format imej moden dan saiz imej yang sesuai
+        untuk mengurangkan masa muatan laman web.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tip-title">02 · Reka Bentuk Responsif</div>
+      <div class="tip-text">
+        Pastikan susun atur laman web berfungsi dengan baik
+        pada telefon, tablet dan komputer.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tip-title">03 · Pengalaman Pengguna</div>
+      <div class="tip-text">
+        Permudahkan navigasi, tingkatkan kebolehbacaan
+        dan pastikan interaksi lebih lancar.
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  WOW88 · Digital Technology & Web Development<br>
+  Projek demonstrasi terbuka untuk pembelajaran dan rujukan.
+</footer>
+
+<script>
+const chart = document.getElementById("trafficChart");
+const ctx = chart.getContext("2d");
+
+const datasets = {
+  7: {
+    labels: ["Isn", "Sel", "Rab", "Kha", "Jum", "Sab", "Ahd"],
+    values: [320, 450, 390, 580, 490, 720, 650]
+  },
+  30: {
+    labels: ["M1", "M2", "M3", "M4"],
+    values: [4200, 5600, 6800, 8260]
+  },
+  90: {
+    labels: ["Bulan 1", "Bulan 2", "Bulan 3"],
+    values: [18500, 21300, 24860]
+  }
+};
+
+let currentPeriod = "7";
+
+function drawChart() {
+  const rect = chart.getBoundingClientRect();
+  if (!rect.width) return;
+
+  const dpr = window.devicePixelRatio || 1;
+  const width = rect.width;
+  const height = 265;
+
+  chart.width = width * dpr;
+  chart.height = height * dpr;
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+
+  const data = datasets[currentPeriod].values;
+  const labels = datasets[currentPeriod].labels;
+
+  const left = 42;
+  const right = 15;
+  const top = 20;
+  const bottom = 35;
+
+  const plotW = width - left - right;
+  const plotH = height - top - bottom;
+
+  const max = Math.max(...data) * 1.2;
+
+  ctx.font = "11px Arial";
+  ctx.textAlign = "right";
+  ctx.textBaseline = "middle";
+
+  for (let i = 0; i <= 4; i++) {
+    const y = top + plotH * i / 4;
+    const value = Math.round(max * (4 - i) / 4);
+
+    ctx.strokeStyle = "#263e5d";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(left, y);
+    ctx.lineTo(width - right, y);
+    ctx.stroke();
+
+    ctx.fillStyle = "#91a8c5";
+    ctx.fillText(value.toLocaleString(), left - 8, y);
+  }
+
+  const points = data.map((value, i) => ({
+    x: left + (data.length === 1 ? 0 :
+      i * plotW / (data.length - 1)),
+    y: top + plotH - (value / max) * plotH
+  }));
+
+  ctx.beginPath();
+  points.forEach((p, i) => {
+    if (i === 0) ctx.moveTo(p.x, p.y);
+    else ctx.lineTo(p.x, p.y);
+  });
+
+  ctx.lineTo(points[points.length - 1].x, top + plotH);
+  ctx.lineTo(points[0].x, top + plotH);
+  ctx.closePath();
+
+  const gradient = ctx.createLinearGradient(0, top, 0, height);
+  gradient.addColorStop(0, "rgba(32,213,223,0.28)");
+  gradient.addColorStop(1, "rgba(32,213,223,0.01)");
+
+  ctx.fillStyle = gradient;
+  ctx.fill();
+
+  ctx.beginPath();
+  points.forEach((p, i) => {
+    if (i === 0) ctx.moveTo(p.x, p.y);
+    else ctx.lineTo(p.x, p.y);
+  });
+
+  ctx.strokeStyle = "#20d5df";
+  ctx.lineWidth = 3;
+  ctx.lineJoin = "round";
+  ctx.stroke();
+
+  points.forEach((p, i) => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+    ctx.fillStyle = "#20d5df";
+    ctx.fill();
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    ctx.fillStyle = "#91a8c5";
+    ctx.fillText(labels[i], p.x, top + plotH + 12);
+  });
+}
+
+document.querySelectorAll("[data-period]").forEach(button => {
+  button.addEventListener("click", () => {
+    currentPeriod = button.dataset.period;
+
+    document.querySelectorAll("[data-period]").forEach(btn => {
+      btn.classList.toggle("active", btn === button);
+    });
+
+    drawChart();
+  });
+});
+
+window.addEventListener("resize", drawChart);
+
+drawChart();
+</script>
+
+</body>
+</html>
