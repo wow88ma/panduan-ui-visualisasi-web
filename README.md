@@ -1,3 +1,8 @@
+![WOW88 Digital Technology](./WOW88_GitHub_Cover.jpg)
+
+# WOW88
+Digital Technology • Web Development • Innovation
+
 # Panduan UI & Visualisasi Web (WOW88)
 
 Repositori terbuka ini menyimpan nota teknikal, rujukan susun atur antara muka (UI), dan catatan visualisasi data interaktif untuk pasaran web di Malaysia. Kandungan disusun secara berperingkat dengan jadual kemas kini **3 kali seminggu** (Isnin, Rabu, dan Jumaat, waktu UTC+8).
